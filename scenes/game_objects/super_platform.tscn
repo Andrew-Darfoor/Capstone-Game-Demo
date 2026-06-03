@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://yjjeb0xxtxyn"]
+
+[ext_resource type="Texture2D" uid="uid://dq5nr36krgscr" path="res://assets/terrain/Terrain (16x16).png" id="1_vv38d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5sfmg"]
+size = Vector2(49.1569, 25.2322)
+
+[node name="super_platform" type="AnimatableBody2D"]
+rotation = 2.71627
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1.90749, 3.05965)
+rotation = 0.349066
+texture = ExtResource("1_vv38d")
+region_enabled = true
+region_rect = Rect2(273.067, 31.5929, 46.5186, 5.62963)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3.79226, 3.45837)
+rotation = 0.349066
+shape = SubResource("RectangleShape2D_5sfmg")

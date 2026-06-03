@@ -1,0 +1,150 @@
+[gd_scene load_steps=22 format=3 uid="uid://lpp4wtm8k6gw"]
+
+[ext_resource type="Script" uid="uid://bkn2y7eqah56w" path="res://scenes/game_objects/pineapple.gd" id="1_c0bvy"]
+[ext_resource type="Texture2D" uid="uid://bfjqmac6fhvnb" path="res://assets/game_elements/Pineapple.png" id="1_eg6p8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgguw"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jprdt"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ps2vj"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbmf2"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xax6"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7tkf"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fww7"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvm5i"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jrfo0"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_db1r7"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gwlt"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2nc4"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vhxpm"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(384, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arkx4"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(416, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqv5m"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(448, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_noix2"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(480, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_025c5"]
+atlas = ExtResource("1_eg6p8")
+region = Rect2(512, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bw3ef"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgguw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jprdt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ps2vj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sbmf2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1xax6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7tkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fww7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvm5i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrfo0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_db1r7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gwlt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2nc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vhxpm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arkx4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqv5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noix2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_025c5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_07dy8"]
+radius = 15.0333
+
+[node name="Pineapple" type="Area2D"]
+script = ExtResource("1_c0bvy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1, -3)
+scale = Vector2(1.71875, 1.90625)
+sprite_frames = SubResource("SpriteFrames_bw3ef")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, 0)
+shape = SubResource("CircleShape2D_07dy8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
